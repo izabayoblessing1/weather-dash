@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyCast · weather app</title>
+    <!-- Font Awesome 6 (free) for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="weather-card">
+        <div class="search-section">
+            <input type="text" id="cityInput" placeholder="Search city..." value="London">
+            <button id="searchBtn"><i class="fas fa-search"></i></button>
+        </div>
+
+        <!-- error & loading -->
+        <div id="errorBox" class="error-message">
+            <i class="fas fa-exclamation-triangle"></i> <span id="errorText"></span>
+        </div>
+        <div id="loadingIndicator" class="loading-indicator">
+            <i class="fas fa-sync-alt"></i> fetching weather ...
+        </div>
+
+        <!-- main weather display -->
+        <div id="weatherDisplay">
+            <div class="city-date">
+                <div class="city-name" id="cityDisplay">
+                    <i class="fas fa-map-pin"></i> <span>---</span>
+                </div>
+                <div class="current-date" id="dateDisplay">
+                    <i class="far fa-calendar-alt"></i> <span></span>
+                </div>
+            </div>
+
+            <div class="temp-section">
+                <div class="temp-main">
+                    <span class="temp-celsius" id="temperature">--</span>
+                    <span class="temp-symbol">°C</span>
+                </div>
+                <div class="weather-icon" id="weatherIcon">
+                    <i class="fas fa-cloud-sun"></i>
+                </div>
+            </div>
+            <div class="weather-desc" id="weatherDescription">--</div>
+
+            <div class="details-grid">
+                <div class="detail-item">
+                    <i class="fas fa-droplet"></i>
+                    <div class="detail-info">
+                        <span class="detail-label">humidity</span>
+                        <span class="detail-value" id="humidity">-- <span class="unit">%</span></span>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <i class="fas fa-wind"></i>
+                    <div class="detail-info">
+                        <span class="detail-label">wind</span>
+                        <span class="detail-value" id="windSpeed">-- <span class="unit">km/h</span></span>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <i class="fas fa-temperature-low"></i>
+                    <div class="detail-info">
+                        <span class="detail-label">feels like</span>
+                        <span class="detail-value" id="feelsLike">-- <span class="unit">°C</span></span>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <i class="fas fa-compress-alt"></i>
+                    <div class="detail-info">
+                        <span class="detail-label">pressure</span>
+                        <span class="detail-value" id="pressure">-- <span class="unit">hPa</span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-note">
+            <i class="fas fa-cloud-sun-rain"></i> real‑time weather · SkyCast
+        </div>
+    </div>
+
+    <script src="script.jsx"></script>
+</body>
+</html>
